@@ -1,5 +1,3 @@
-# MVP List
-
 Trolle, a Trello clone, is a task management application that allows users to quickly and easily organize, share and collaborate ideas and activities toward the accomplishment of one or more goals.
 
 ### 1. Hosting on Heroku - 1 day - due: 8:00 AM EST 5/21/19
