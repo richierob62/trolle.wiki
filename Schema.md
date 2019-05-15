@@ -16,7 +16,7 @@
 | column name       | data type | details                   |
 | :---------------- | :-------: | :------------------------ |
 | `id`              |  integer  | not null, primary key     |
-| `username`        |  string   | not null, indexed         |
+| `username`        |  string   | not null, indexed, unique |
 | `email`           |  string   | not null, indexed, unique |
 | `avatar_url`      |  string   |                           |
 | `organization_id` |  integer  | not null, indexed         |
