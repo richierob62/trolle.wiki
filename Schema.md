@@ -1,16 +1,5 @@
 # Database Schema
 
-## `organizations`
-
-| column name  | data type | details                   |
-| :----------- | :-------: | :------------------------ |
-| `id`         |  integer  | not null, primary key     |
-| `title`      |  string   | not null, indexed, unique |
-| `created_at` | datetime  | not null                  |
-| `updated_at` | datetime  | not null                  |
-
-- index on `title, unique: true`
-
 ## `users`
 
 | column name       | data type | details                   |
@@ -19,53 +8,40 @@
 | `username`        |  string   | not null, indexed, unique |
 | `email`           |  string   | not null, indexed, unique |
 | `avatar_url`      |  string   |                           |
-| `organization_id` |  integer  | not null, indexed         |
 | `password_digest` |  string   | not null                  |
 | `session_token`   |  string   | not null, indexed, unique |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  |
 
 - index on `username, unique: true`
-- index on `organization_id`
+- index on `email, unique: true`
 - index on `session_token, unique: true`
 
 ## `teams`
-
-| column name       | data type | details               |
-| :---------------- | :-------: | :-------------------- |
-| `id`              |  integer  | not null, primary key |
-| `title`           |  string   | not null, indexed     |
-| `organization_id` |  integer  | not null              |
-| `created_at`      | datetime  | not null              |
-| `updated_at`      | datetime  | not null              |
-
-- index on `[organization_id, title], unique: true`
-
-## `boards`
-
-| column name       | data type | details               |
-| :---------------- | :-------: | :-------------------- |
-| `id`              |  integer  | not null, primary key |
-| `title`           |  string   | not null, indexed     |
-| `starred`         |  boolean  | default: false        |
-| `organization_id` |  integer  | not null              |
-| `visibility_id`   |  integer  | not null, indexed     |
-| `created_at`      | datetime  | not null              |
-| `updated_at`      | datetime  | not null              |
-
-- index on `[organization_id, title], unique: true`
-- index on `visibility_id`
-
-## `visibility`
 
 | column name  | data type | details               |
 | :----------- | :-------: | :-------------------- |
 | `id`         |  integer  | not null, primary key |
 | `title`      |  string   | not null, indexed     |
+| `user_id`    |  integer  | not null              |
 | `created_at` | datetime  | not null              |
 | `updated_at` | datetime  | not null              |
 
-- index on `title, unique: true`
+- index on `[user_id, title], unique: true`
+
+## `boards`
+
+| column name  | data type | details               |
+| :----------- | :-------: | :-------------------- |
+| `id`         |  integer  | not null, primary key |
+| `title`      |  string   | not null, indexed     |
+| `starred`    |  boolean  | default: false        |
+| `user_id`    |  integer  | not null              |
+| `visibility` |  string   | default: 'private'    |
+| `created_at` | datetime  | not null              |
+| `updated_at` | datetime  | not null              |
+
+- index on `[user_id, title], unique: true`
 
 ## `team_members`
 
@@ -79,30 +55,19 @@
 
 - index on `[team_id, user_id], unique: true`
 
-## `team_boards`
+## `board_shares`
 
-| column name  | data type | details               |
-| :----------- | :-------: | :-------------------- |
-| `id`         |  integer  | not null, primary key |
-| `team_id`    |  integer  | not null, indexed     |
-| `board_id`   |  integer  | not null, indexed     |
-| `created_at` | datetime  | not null              |
-| `updated_at` | datetime  | not null              |
+| column name   | data type | details               |
+| :------------ | :-------: | :-------------------- |
+| `id`          |  integer  | not null, primary key |
+| `board_id`    |  integer  | not null, indexed     |
+| `sharer_id`   |  integer  | not null, indexed     |
+| `sharer_type` |  string   | not null, indexed     |
+| `permission`  |  string   | default: 'basic'      |
+| `created_at`  | datetime  | not null              |
+| `updated_at`  | datetime  | not null              |
 
-- index on `[team_id, board_id], unique: true`
-
-## `board_members`
-
-| column name  | data type | details               |
-| :----------- | :-------: | :-------------------- |
-| `id`         |  integer  | not null, primary key |
-| `board_id`   |  integer  | not null, indexed     |
-| `user_id`    |  integer  | not null, indexed     |
-| `permission` | datetime  | default: 'basic'      |
-| `created_at` | datetime  | not null              |
-| `updated_at` | datetime  | not null              |
-
-- index on `[board_id, user_id], unique: true`
+- index on `[board_id, sharer_id, sharer_type], unique: true`
 
 ## `lists`
 
@@ -145,7 +110,7 @@
 | `created_at` | datetime  | not null              |
 | `updated_at` | datetime  | not null              |
 
-- index on `[card_id, created_at]`
+- index on `card_id`
 - index on `user_id`
 
 ## `labels`
@@ -177,36 +142,50 @@
 | `id`         |  integer  | not null, primary key |
 | `card_id`    |  integer  | not null, indexed     |
 | `user_id`    |  integer  | not null, indexed     |
-| `watching`   |  boolean  | default: false        |
-| `vote`       |  boolean  | default: false        |
 | `created_at` | datetime  | not null              |
 | `updated_at` | datetime  | not null              |
 
 - index on `card_id`
 - index on `user_id`
 
-## `activity_types`
+## `card_watchers`
 
-| column name   | data type | details               |
-| :------------ | :-------: | :-------------------- |
-| `id`          |  integer  | not null, primary key |
-| `description` |  string   |                       |
-| `created_at`  | datetime  | not null              |
-| `updated_at`  | datetime  | not null              |
+| column name  | data type | details               |
+| :----------- | :-------: | :-------------------- |
+| `id`         |  integer  | not null, primary key |
+| `card_id`    |  integer  | not null, indexed     |
+| `user_id`    |  integer  | not null, indexed     |
+| `created_at` | datetime  | not null              |
+| `updated_at` | datetime  | not null              |
+
+- index on `card_id`
+- index on `user_id`
+
+## `card_voters`
+
+| column name  | data type | details               |
+| :----------- | :-------: | :-------------------- |
+| `id`         |  integer  | not null, primary key |
+| `card_id`    |  integer  | not null, indexed     |
+| `user_id`    |  integer  | not null, indexed     |
+| `created_at` | datetime  | not null              |
+| `updated_at` | datetime  | not null              |
+
+- index on `card_id`
+- index on `user_id`
 
 ## `card_activities`
 
-| column name        | data type | details               |
-| :----------------- | :-------: | :-------------------- |
-| `id`               |  integer  | not null, primary key |
-| `card_member_id`   |  integer  | not null, indexed     |
-| `activity_type_id` |  integer  | not null, indexed     |
-| `description`      |  string   |                       |
-| `created_at`       | datetime  | not null              |
-| `updated_at`       | datetime  | not null              |
+| column name     | data type | details               |
+| :-------------- | :-------: | :-------------------- |
+| `id`            |  integer  | not null, primary key |
+| `user_id`       |  integer  | not null, indexed     |
+| `activity_type` |  string   | not null, indexed     |
+| `created_at`    | datetime  | not null              |
+| `updated_at`    | datetime  | not null              |
 
-- index on `card_member_id`
-- index on `activity_type_id`
+- index on `user_id`
+- index on `activity_type`
 
 ## `checklists`
 
