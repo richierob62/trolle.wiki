@@ -16,10 +16,6 @@
 - `POST /api/session` - log in
 - `DELETE /api/session` - log out
 
-### `users`
-
-- `GET /api/users`- sign up
-
 ### `teams`
 
 - `GET /api/users/:user_id/teams`- teams for a given user
