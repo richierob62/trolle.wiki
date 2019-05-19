@@ -9,8 +9,9 @@
         avatar_url: 'pic.svg'
         watched_cards: [1,2,3]
         card_memberships: [1,2,3],
-        teams: [1,2,3]
-        activities: [1,2,3]
+        teams: [1,2,3],
+        activities: [1,2,3],
+        labels: [1,2,3]
       }
     },
     teams: {
@@ -74,6 +75,7 @@
       1: {
         id: 1,
         color: '#ff22dd',
+        user_id: 1
       }
     },
     activities: {
