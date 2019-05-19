@@ -8,7 +8,9 @@
         email: 'email@email.com',
         avatar_url: 'pic.svg'
         watched_cards: [1,2,3]
-        card_memberships: [1,2,3]
+        card_memberships: [1,2,3],
+        teams: [1,2,3]
+        activities: [1,2,3]
       }
     },
     teams: {
