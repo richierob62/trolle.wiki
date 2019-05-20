@@ -119,11 +119,11 @@
 | :----------- | :-------: | :-------------------- |
 | `id`         |  integer  | not null, primary key |
 | `color`      |  string   | not null              |
-| `user_id`    |  integer  | not null, indexed     |
+| `board_id`    |  integer  | not null, indexed     |
 | `created_at` | datetime  | not null              |
 | `updated_at` | datetime  | not null              |
 
-- index on `user_id`
+- index on `board_id`
 
 ## `card_labels`
 
