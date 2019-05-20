@@ -16,6 +16,10 @@
 - `POST /api/session` - log in
 - `DELETE /api/session` - log out
 
+### `users`
+
+- `GET /api/users`- sign up
+
 ### `teams`
 
 - `GET /api/users/:user_id/teams`- teams for a given user
@@ -52,7 +56,7 @@
 ### `comments`
 
 - `GET /api/cards/:card_id/comments`- comments for a card
-- `POST /api/cards/:card_id/cards`- add a comment to a card
+- `POST /api/cards/:card_id/comments`- add a comment to a card
 - `PATCH /api/comments/:id`- update a comment
 - `DELETE /api/comments/:id`- delete a comment
 
@@ -65,7 +69,7 @@
 ### `card_members`
 
 - `GET /api/cards/:card_id/members`- members of a card
-- `POST /api/cards/:card_id/members`- add a member to a card
+- `POST /api/cards/:card_id/members/:id`- add a member to a card
 - `DELETE /api/cards/:card_id/members/:id`- remove a member from a card
 
 ### `card_watchers`
