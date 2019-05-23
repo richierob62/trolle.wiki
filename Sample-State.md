@@ -11,7 +11,6 @@
         card_memberships: [1,2,3],
         teams: [1,2,3],
         activities: [1,2,3],
-        labels: [1,2,3]
       }
     },
     teams: {
@@ -31,7 +30,8 @@
         starred: true,
         individual_shares: [1,2,3],
         team_shares: [1,2,3],
-        lists: [1,2,3]
+        lists: [1,2,3],
+        labels: [1,2,3]
       }
     },
     lists: {
@@ -110,7 +110,10 @@
       }
     }
   ui: {
-    loading: true
+    loading: true,
+    nav: {
+      boards_menu: false
+    }
   },
   errors: {
     login: ["Incorrect username/password combination"],
