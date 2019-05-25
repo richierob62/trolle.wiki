@@ -29,8 +29,8 @@
         user_id: 1,
         visibility: 'private',
         starred: true,
-        individual_shares: [1,2,3],
-        team_shares: [1,2,3],
+        members: [1,2,3],
+        teams: [1,2,3],
         lists: [1,2,3],
         labels: [1,2,3]
       }
