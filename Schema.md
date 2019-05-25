@@ -56,7 +56,7 @@
 
 - index on `[team_id, user_id], unique: true`
 
-## `board_shares`
+## `shares`
 
 | column name   | data type | details               |
 | :------------ | :-------: | :-------------------- |
