@@ -37,6 +37,7 @@
 | `title`      |  string   | not null, indexed     |
 | `starred`    |  boolean  | default: false        |
 | `user_id`    |  integer  | not null              |
+| `image`      |  string   | not null              |
 | `visibility` |  string   | default: 'private'    |
 | `created_at` | datetime  | not null              |
 | `updated_at` | datetime  | not null              |
