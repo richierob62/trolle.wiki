@@ -44,7 +44,7 @@
 
 - index on `[user_id, title], unique: true`
 
-## `team_members`
+## `team_memberships`
 
 | column name  | data type | details               |
 | :----------- | :-------: | :-------------------- |
