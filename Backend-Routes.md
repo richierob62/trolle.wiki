@@ -24,6 +24,7 @@
 
 - `GET /api/users/:user_id/teams`- teams for a given user
 - `POST /api/users/:user_id/teams`- create a team
+- `GET /api/teams`- teams belonging to logged in user
 - `PATCH /api/teams/:id`- update a team
 - `DELETE /api/teams/:id/`- delete a team
 - `GET /api/teams/:team_id/members`- members of a team
