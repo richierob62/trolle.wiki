@@ -29,7 +29,6 @@
         title: 'my board',
         user_id: 1,
         visibility: 'private',
-        starred: true,
         image: 'img_1,
         members: [1,2,3],
         teams: [1,2,3],
