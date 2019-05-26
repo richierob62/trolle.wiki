@@ -35,6 +35,8 @@
 
 - `GET /api/users/:user_id/boards`- boards for a given user
 - `POST /api/boards`- create a board for the logged in user
+- `POST /api/boards/:id/star`- star a board for the logged in user
+- `POST /api/boards/:id/unstar`- unstar a board for the logged in user
 - `PATCH /api/boards/:id`- update a board
 - `DELETE /api/boards/:id/`- delete a board
 - `GET /api/boards/:board_id/shares`- members sharing a board
