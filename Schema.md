@@ -253,3 +253,17 @@
 | `updated_at` | datetime  | not null              |
 
 - index on `[user_id, board_id], unique: true`
+
+
+
+## `board_stars`
+
+| column name  | data type | details               |
+| :----------- | :-------: | :-------------------- |
+| `id`         |  integer  | not null, primary key |
+| `board_id`   |  integer  | not null, indexed     |
+| `user_id`    |  integer  | not null, indexed     |
+| `created_at` | datetime  | not null              |
+| `updated_at` | datetime  | not null              |
+
+- index on `[user_id, board_id], unique: true`
