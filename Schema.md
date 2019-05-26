@@ -35,7 +35,6 @@
 | :----------- | :-------: | :-------------------- |
 | `id`         |  integer  | not null, primary key |
 | `title`      |  string   | not null, indexed     |
-| `starred`    |  boolean  | default: false        |
 | `user_id`    |  integer  | not null              |
 | `image`      |  string   | not null              |
 | `visibility` |  string   | default: 'private'    |
