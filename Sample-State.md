@@ -11,7 +11,8 @@
         card_memberships: [1,2,3],
         teams: [1,2,3],
         activities: [1,2,3],
-        recent_boards: [1,2,3]
+        recent_boards: [1,2,3],
+        starred_boards: [1,2,3]
       }
     },
     teams: {
